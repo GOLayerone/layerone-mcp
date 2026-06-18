@@ -1,0 +1,51 @@
+{
+  "name": "layerone-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.GOLayerone/layerone",
+  "description": "Serveur MCP LayerOne — expose les API DocX (génération de documents, PDF, factures Factur-X) et Sign (signature électronique eIDAS/PAdES) aux agents IA (Claude, ChatGPT, Cursor…).",
+  "type": "module",
+  "bin": {
+    "layerone-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "layerone",
+    "docx",
+    "sign",
+    "factur-x",
+    "esignature",
+    "pades",
+    "eidas",
+    "claude",
+    "ai-agent"
+  ],
+  "author": "LayerOne",
+  "license": "MIT",
+  "homepage": "https://dev.layerone.fr",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GOLayerone/layerone-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GOLayerone/layerone-mcp/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

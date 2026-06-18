@@ -1,0 +1,47 @@
+name: Publish to npm (with provenance)
+
+# Publication du paquet `layerone-mcp` sur npm AVEC provenance.
+# La provenance (attestation de la chaine de build) est generee automatiquement
+# par `npm publish --provenance` quand le workflow tourne sur GitHub Actions avec
+# les bonnes permissions OIDC (`id-token: write`). Elle prouve que le paquet a bien
+# ete construit depuis ce depot GOLayerone/layerone-mcp.
+#
+# Declenchement : a la creation d'une release GitHub (tag de version), ou
+# manuellement via "Run workflow".
+# Prerequis cote proprietaire :
+#   - Secret de depot `NPM_TOKEN` = jeton npm "Automation".
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write # requis pour la provenance npm (OIDC)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish to npm with provenance
+        # --ignore-scripts : le dist/ est deja construit a l'etape Build ; on evite
+        # que prepublishOnly relance le build inutilement.
+        run: npm publish --provenance --access public --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
