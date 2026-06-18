@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.GOLayerone/layerone",
-  "description": "Serveur MCP LayerOne — expose les API DocX (génération de documents, PDF, factures Factur-X) et Sign (signature électronique eIDAS/PAdES) aux agents IA.",
+  "description": "MCP server for LayerOne DocX (documents & Factur-X) and Sign (e-signature) APIs.",
   "title": "LayerOne (DocX + Sign)",
   "websiteUrl": "https://dev.layerone.fr",
   "repository": {
@@ -21,14 +21,14 @@
       "environmentVariables": [
         {
           "name": "DOCX_API_KEY",
-          "description": "Clé API DocX (génération de documents, PDF, Factur-X). À générer sur https://dev.layerone.fr, onglet « Clés API ».",
+          "description": "DocX API key (documents, PDF, Factur-X). Generate at https://dev.layerone.fr",
           "isRequired": true,
           "isSecret": true,
           "format": "string"
         },
         {
           "name": "SIGN_API_KEY",
-          "description": "Clé API Sign (signature électronique eIDAS/PAdES). À générer sur https://dev.layerone.fr, onglet « Clés API ».",
+          "description": "Sign API key (eIDAS/PAdES e-signature). Generate at https://dev.layerone.fr",
           "isRequired": true,
           "isSecret": true,
           "format": "string"
